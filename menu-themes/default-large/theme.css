@@ -1,0 +1,164 @@
+.menu-node {
+  --child-distance: 200px;
+  --grandchild-distance: 40px;
+
+  --center-size: 160px;
+  --child-size: 120px;
+  --grandchild-size: 22px;
+  --connector-width: 10px;
+
+  --menu-transition: all 250ms cubic-bezier(0.775, 1.325, 0.535, 1);
+  --opacity-transition: opacity 250ms ease;
+
+  transition: var(--menu-transition);
+
+  /* Positioning ---------------------------------------------------------------------- */
+
+  &.child {
+    transform: translate(calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-x)),
+        calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-y)));
+  }
+
+  &.grandchild {
+    transform: translate(calc(var(--grandchild-distance) * var(--dir-x)),
+        calc(var(--grandchild-distance) * var(--dir-y)));
+  }
+
+  &.active:has(.hovered)>.child {
+    transform: scale(calc(1.15 - pow(var(--angle-diff) / 180, 0.25) * 0.15)) translate(calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-x)),
+        calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-y)));
+
+    &.hovered {
+      transform: scale(1.15) translate(calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-x)),
+          calc(max(var(--child-distance), 10px * var(--sibling-count)) * var(--dir-y)));
+    }
+  }
+
+  /* Theme Layers --------------------------------------------------------------------- */
+
+  .icon-container {
+    opacity: 0;
+    color: var(--text-color);
+    transition: var(--opacity-transition);
+    margin: 5%;
+    width: 90% !important;
+    height: 90% !important;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .icon-layer {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    transition: var(--menu-transition);
+  }
+
+  &.active>.icon-layer {
+    top: calc(-1 * var(--center-size) / 2);
+    left: calc(-1 * var(--center-size) / 2);
+    width: var(--center-size);
+    height: var(--center-size);
+    background-color: var(--background-color);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  &.active:has(>.hovered)>.icon-layer {
+    transform: scale(1.1);
+
+    &>.icon-container {
+      opacity: 0;
+    }
+  }
+
+  &.active.hovered>.icon-layer {
+    background-color: var(--hover-color);
+  }
+
+  &.parent.hovered.clicked>.icon-layer,
+  &.child.hovered.clicked>.icon-layer {
+    transform: scale(0.95);
+  }
+
+  &.active.hovered.clicked>.icon-layer {
+    transform: scale(0.95);
+  }
+
+  &.parent>.icon-layer>.icon-container,
+  &.child>.icon-layer>.icon-container,
+  &.active>.icon-layer>.icon-container {
+    opacity: 1;
+  }
+
+  &.parent>.icon-layer,
+  &.child>.icon-layer {
+    top: calc(-1 * var(--child-size) / 2);
+    left: calc(-1 * var(--child-size) / 2);
+    width: var(--child-size);
+    height: var(--child-size);
+    background-color: var(--background-color);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  &.parent.hovered>.icon-layer,
+  &.child.hovered>.icon-layer {
+    background-color: var(--hover-color);
+  }
+
+  &.grandchild>.icon-layer {
+    top: calc(-1 * var(--grandchild-size) / 2);
+    left: calc(-1 * var(--grandchild-size) / 2);
+    width: var(--grandchild-size);
+    height: var(--grandchild-size);
+    background-color: var(--border-color);
+  }
+
+  &.dragged {
+    transition: none;
+  }
+
+  /* Connectors ----------------------------------------------------------------------- */
+
+  .connector {
+    transition: var(--menu-transition);
+    height: var(--connector-width);
+    background-color: var(--border-color);
+    top: calc(-1 * var(--connector-width) / 2);
+  }
+
+  &:has(.dragged)>.connector {
+    transition: none;
+  }
+
+  &.hovered>.connector {
+    background-color: color-mix(in srgb, var(--hover-color) 50%, var(--border-color));
+  }
+
+  &.active>.connector {
+    background-color: var(--hover-color);
+  }
+}
+
+/* Center Text ------------------------------------------------------------------------ */
+
+.center-text {
+  color: var(--text-color);
+  transition: var(--opacity-transition);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* Selection Wedges ------------------------------------------------------------------- */
+
+.selection-wedges {
+  mask: radial-gradient(circle at var(--center-x) var(--center-y), transparent 80px, black 85px, transparent 50%);
+
+  &.hovered {
+    --width: calc(var(--end-angle) - var(--start-angle));
+    background: conic-gradient(from calc(var(--start-angle)) at var(--center-x) var(--center-y),
+        var(--wedge-highlight-color) var(--width),
+        var(--wedge-color) var(--width));
+  }
+
+  background: var(--wedge-color);
+}

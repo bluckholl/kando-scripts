@@ -1,0 +1,25 @@
+{
+  name: 'Default Large',
+  author: 'Custom',
+  license: 'CC0-1.0',
+  themeVersion: '1.0',
+  engineVersion: 1,
+
+  // Increased to accommodate larger child nodes at greater distance
+  maxMenuRadius: 290,
+
+  centerTextWrapWidth: 120,
+  drawChildrenBelow: true,
+  drawSelectionWedges: true,
+
+  colors: {
+    'background-color': 'rgb(255, 255, 255)',
+    'text-color': 'rgb(60, 60, 60)',
+    'border-color': 'rgb(109, 109, 109)',
+    'hover-color': 'rgb(255, 200, 200)',
+    'wedge-highlight-color': 'rgba(0, 0, 0, 0.1)',
+    'wedge-color': 'rgba(0, 0, 0, 0.2)',
+  },
+
+  layers: [{ class: 'icon-layer', content: 'icon' }],
+}
